@@ -1,0 +1,52 @@
+{
+  "arch": "1d_cnn",
+  "seed": 2024,
+  "epochs": 12,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "loss": "BCEWithLogitsLoss",
+  "balance": {
+    "enabled": true,
+    "method": "drop_positives",
+    "seed": 42,
+    "windows": {
+      "train": {
+        "before": {
+          "drone": 3530,
+          "no_drone": 3116
+        },
+        "after": {
+          "drone": 3116,
+          "no_drone": 3116
+        }
+      },
+      "val": {
+        "before": {
+          "drone": 1062,
+          "no_drone": 1051
+        },
+        "after": {
+          "drone": 1051,
+          "no_drone": 1051
+        }
+      },
+      "test": {
+        "before": {
+          "drone": 1548,
+          "no_drone": 1054
+        },
+        "after": {
+          "drone": 1054,
+          "no_drone": 1054
+        }
+      }
+    }
+  },
+  "best_epoch": 4,
+  "best_val_loss": 0.14990052833203243,
+  "environment": {
+    "python": "3.14.4",
+    "torch": "2.15.0+cpu",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  }
+}

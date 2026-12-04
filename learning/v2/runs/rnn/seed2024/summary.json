@@ -1,0 +1,86 @@
+{
+  "arch": "rnn",
+  "checkpoint": "/home/n1k/Документы/audio_classification/learning/v2/runs/rnn/seed2024/model.pt",
+  "best_epoch": 1,
+  "val_loss_stored": 0.39946686881253196,
+  "operating_threshold": 0.1,
+  "environment": {
+    "python": "3.14.4",
+    "torch": "2.15.0+cpu",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "balance": {
+    "method": "drop_positives",
+    "seed": 42,
+    "windows": {
+      "val": {
+        "before": {
+          "drone": 1062,
+          "no_drone": 1051
+        },
+        "after": {
+          "drone": 1051,
+          "no_drone": 1051
+        }
+      },
+      "test": {
+        "before": {
+          "drone": 1548,
+          "no_drone": 1054
+        },
+        "after": {
+          "drone": 1054,
+          "no_drone": 1054
+        }
+      }
+    }
+  },
+  "val": {
+    "windows": 2102,
+    "drone_windows": 1051,
+    "no_drone_windows": 1051,
+    "confusion": {
+      "tp": 1011,
+      "fp": 146,
+      "fn": 40,
+      "tn": 905
+    },
+    "precision": 0.8738115816767502,
+    "recall": 0.961941008563273,
+    "f1": 0.9157608695652173,
+    "roc_auc": 0.9368595538117384,
+    "mean_probability_drone": 0.6258651294012675,
+    "mean_probability_no_drone": 0.088024356878087,
+    "false_alarms": {
+      "monitored_hours": 0.1626388888888889,
+      "fp_windows": 146,
+      "flashes": 43,
+      "fp_windows_per_hour": 897.6942783945345,
+      "flashes_per_hour": 264.38941076003414
+    }
+  },
+  "test": {
+    "windows": 2108,
+    "drone_windows": 1054,
+    "no_drone_windows": 1054,
+    "confusion": {
+      "tp": 1054,
+      "fp": 89,
+      "fn": 0,
+      "tn": 965
+    },
+    "precision": 0.9221347331583553,
+    "recall": 1.0,
+    "f1": 0.9594902139280839,
+    "roc_auc": 0.9882187312092003,
+    "mean_probability_drone": 0.7033061391940831,
+    "mean_probability_no_drone": 0.04172301841404932,
+    "false_alarms": {
+      "monitored_hours": 0.16319444444444445,
+      "fp_windows": 89,
+      "flashes": 33,
+      "fp_windows_per_hour": 545.3617021276596,
+      "flashes_per_hour": 202.2127659574468
+    }
+  }
+}
