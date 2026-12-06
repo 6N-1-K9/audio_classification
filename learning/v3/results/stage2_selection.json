@@ -1,0 +1,309 @@
+{
+  "rule": "Победитель — лучший в своём семействе вариант стадии 1, значимо лучший базы по val (попарная разность по 5 seed, 95 % интервал не накрывает ноль). Комбинации — все пары победителей и все победители вместе. Дорожка «протокол» ранжирует по val F1, «честная» — по AUC «дрон против пробника» на val. Test в отборе не участвует.",
+  "tracks": {
+    "protocol": {
+      "1d_cnn": {
+        "head": {
+          "mean": 0.016428227379355433,
+          "half": 0.016056971561361676,
+          "seeds": 5,
+          "name": "e4_1d_head-max",
+          "label": "head-max",
+          "family": "head",
+          "significant": true
+        },
+        "norm": {
+          "mean": 0.025770618449735428,
+          "half": 0.02272001937986387,
+          "seeds": 5,
+          "name": "e2_1d_norm-group",
+          "label": "norm-group",
+          "family": "norm",
+          "significant": true
+        }
+      },
+      "2d_cnn": {
+        "db_ref": {
+          "mean": 0.08967027845513194,
+          "half": 0.02386893029290014,
+          "seeds": 5,
+          "name": "e3_2d_db-abs",
+          "label": "db-abs",
+          "family": "db_ref",
+          "significant": true
+        },
+        "db_ref+scale": {
+          "mean": 0.09738092502010884,
+          "half": 0.02616591812951328,
+          "seeds": 5,
+          "name": "e3_2d_db-abs-scl",
+          "label": "db-abs-scl",
+          "family": "db_ref+scale",
+          "significant": true
+        },
+        "dropout": {
+          "mean": 0.04608286481653927,
+          "half": 0.025839810915657922,
+          "seeds": 5,
+          "name": "e2_2d_drop0.25",
+          "label": "drop0.25",
+          "family": "dropout",
+          "significant": true
+        },
+        "fmin": {
+          "mean": 0.0832559319934489,
+          "half": 0.038097433189850684,
+          "seeds": 5,
+          "name": "e3_2d_fmin300",
+          "label": "fmin300",
+          "family": "fmin",
+          "significant": true
+        },
+        "hop": {
+          "mean": 0.026970490220971644,
+          "half": 0.015408130852929618,
+          "seeds": 5,
+          "name": "e3_2d_hop256",
+          "label": "hop256",
+          "family": "hop",
+          "significant": true
+        },
+        "hop+n_fft": {
+          "mean": 0.05524360286726491,
+          "half": 0.049529788506888495,
+          "seeds": 5,
+          "name": "e3_2d_fft256",
+          "label": "fft256",
+          "family": "hop+n_fft",
+          "significant": true
+        },
+        "n_mels": {
+          "mean": 0.07258953094802068,
+          "half": 0.03759702316357208,
+          "seeds": 5,
+          "name": "e3_2d_mel128",
+          "label": "mel128",
+          "family": "n_mels",
+          "significant": true
+        },
+        "pcen": {
+          "mean": 0.07800372089121095,
+          "half": 0.01945243313964031,
+          "seeds": 5,
+          "name": "e3_2d_pcen",
+          "label": "pcen",
+          "family": "pcen",
+          "significant": true
+        },
+        "pcen+scale": {
+          "mean": 0.08691718502054999,
+          "half": 0.02602427792115044,
+          "seeds": 5,
+          "name": "e3_2d_pcen-scl",
+          "label": "pcen-scl",
+          "family": "pcen+scale",
+          "significant": true
+        },
+        "scale": {
+          "mean": 0.044388366754863774,
+          "half": 0.02738017603263318,
+          "seeds": 5,
+          "name": "e3_2d_scl-band",
+          "label": "scl-band",
+          "family": "scale",
+          "significant": true
+        }
+      },
+      "crnn": {
+        "db_ref": {
+          "mean": 0.0677975945742468,
+          "half": 0.022994045424435183,
+          "seeds": 5,
+          "name": "e3_crnn_db-abs",
+          "label": "db-abs",
+          "family": "db_ref",
+          "significant": true
+        },
+        "db_ref+scale": {
+          "mean": 0.0655370576879452,
+          "half": 0.032135811311837674,
+          "seeds": 5,
+          "name": "e3_crnn_db-abs-scl",
+          "label": "db-abs-scl",
+          "family": "db_ref+scale",
+          "significant": true
+        },
+        "fmin": {
+          "mean": 0.06551729724445846,
+          "half": 0.016416695762963562,
+          "seeds": 5,
+          "name": "e3_crnn_fmin300",
+          "label": "fmin300",
+          "family": "fmin",
+          "significant": true
+        },
+        "hop+n_fft": {
+          "mean": 0.04262504306408939,
+          "half": 0.019745409573578333,
+          "seeds": 5,
+          "name": "e3_crnn_fft256",
+          "label": "fft256",
+          "family": "hop+n_fft",
+          "significant": true
+        },
+        "n_mels": {
+          "mean": 0.04527169061789373,
+          "half": 0.02334735714457428,
+          "seeds": 5,
+          "name": "e3_crnn_mel128",
+          "label": "mel128",
+          "family": "n_mels",
+          "significant": true
+        }
+      }
+    },
+    "honest": {
+      "1d_cnn": {
+        "channels+kernels+paddings+pools+strides": {
+          "mean": 0.06660052910052909,
+          "half": 0.034536999467356964,
+          "seeds": 5,
+          "name": "e4_1d_depth5-rf",
+          "label": "depth5-rf",
+          "family": "channels+kernels+paddings+pools+strides",
+          "significant": true
+        },
+        "dropout": {
+          "mean": 0.06171905359758467,
+          "half": 0.04440509229038593,
+          "seeds": 5,
+          "name": "e2_1d_drop0.5",
+          "label": "drop0.5",
+          "family": "dropout",
+          "significant": true
+        },
+        "head": {
+          "mean": 0.0688152034197232,
+          "half": 0.03069603700422663,
+          "seeds": 5,
+          "name": "e4_1d_head-max",
+          "label": "head-max",
+          "family": "head",
+          "significant": true
+        },
+        "highpass_hz": {
+          "mean": 0.2605629539951574,
+          "half": 0.14731403543950747,
+          "seeds": 5,
+          "name": "e3_1d_hp150",
+          "label": "hp150",
+          "family": "highpass_hz",
+          "significant": true
+        },
+        "lr": {
+          "mean": 0.02961505694556541,
+          "half": 0.021364101914496274,
+          "seeds": 5,
+          "name": "e1_1d_lr0.0001",
+          "label": "lr0.0001",
+          "family": "lr",
+          "significant": true
+        },
+        "lr+optimizer": {
+          "mean": 0.10442972229695394,
+          "half": 0.027436213916116763,
+          "seeds": 5,
+          "name": "e1_1d_sgd-lr0.1",
+          "label": "sgd-lr0.1",
+          "family": "lr+optimizer",
+          "significant": true
+        },
+        "norm": {
+          "mean": 0.18728850925178608,
+          "half": 0.07454034527291617,
+          "seeds": 5,
+          "name": "e3_1d_wave-rms",
+          "label": "wave-rms",
+          "family": "norm",
+          "significant": true
+        },
+        "pool_kind": {
+          "mean": 0.06029989836487013,
+          "half": 0.025380178511885454,
+          "seeds": 5,
+          "name": "e4_1d_pool-avg",
+          "label": "pool-avg",
+          "family": "pool_kind",
+          "significant": true
+        }
+      },
+      "2d_cnn": {
+        "db_ref": {
+          "mean": 0.09558372941141303,
+          "half": 0.04413768528585512,
+          "seeds": 5,
+          "name": "e3_2d_db-abs",
+          "label": "db-abs",
+          "family": "db_ref",
+          "significant": true
+        },
+        "fmin": {
+          "mean": 0.20773062206678022,
+          "half": 0.15314738055075777,
+          "seeds": 5,
+          "name": "e3_2d_fmin300",
+          "label": "fmin300",
+          "family": "fmin",
+          "significant": true
+        },
+        "n_mels": {
+          "mean": 0.11915971661734374,
+          "half": 0.10552687091889251,
+          "seeds": 5,
+          "name": "e3_2d_mel128",
+          "label": "mel128",
+          "family": "n_mels",
+          "significant": true
+        },
+        "scale": {
+          "mean": 0.08435155292499925,
+          "half": 0.07488972676244428,
+          "seeds": 5,
+          "name": "e3_2d_scl-global",
+          "label": "scl-global",
+          "family": "scale",
+          "significant": true
+        }
+      },
+      "crnn": {
+        "dropout": {
+          "mean": 0.17969576719576721,
+          "half": 0.1595216023197065,
+          "seeds": 5,
+          "name": "e2_crnn_drop0.5",
+          "label": "drop0.5",
+          "family": "dropout",
+          "significant": true
+        },
+        "fmin": {
+          "mean": 0.4276690431351448,
+          "half": 0.12855477434862153,
+          "seeds": 5,
+          "name": "e3_crnn_fmin300",
+          "label": "fmin300",
+          "family": "fmin",
+          "significant": true
+        },
+        "n_mels": {
+          "mean": 0.09897206528562463,
+          "half": 0.09806366013073452,
+          "seeds": 5,
+          "name": "e3_crnn_mel32",
+          "label": "mel32",
+          "family": "n_mels",
+          "significant": true
+        }
+      }
+    }
+  }
+}

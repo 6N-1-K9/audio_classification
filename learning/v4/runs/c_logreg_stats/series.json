@@ -1,0 +1,54 @@
+{
+  "name": "c_logreg_stats",
+  "config": {
+    "model": "classical_logreg",
+    "model_params": {
+      "kind": "logreg",
+      "features": "stats"
+    },
+    "device": "cpu",
+    "input": {
+      "wave": {
+        "norm": "none",
+        "highpass_hz": null
+      },
+      "mel": {
+        "n_fft": 1024,
+        "hop": 512,
+        "n_mels": 64,
+        "fmin": 0,
+        "db_ref": "max",
+        "pcen": false,
+        "scale": "none"
+      }
+    },
+    "data": {
+      "balance": "drop_1to1",
+      "labels": "true",
+      "train_events": null,
+      "train_mics": null,
+      "fold": null
+    },
+    "train": {
+      "optimizer": "adam",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "momentum": 0.9,
+      "batch_size": 32,
+      "epochs": 12,
+      "patience": null,
+      "min_delta": 0.0,
+      "schedule": "none",
+      "select_by": "val_loss",
+      "loss": "bce",
+      "label_smoothing": 0.0,
+      "grad_clip": null,
+      "shuffle": "generator"
+    },
+    "seeds": [
+      0
+    ],
+    "keep_checkpoint": false
+  },
+  "config_hash": "a42b7673f361"
+}

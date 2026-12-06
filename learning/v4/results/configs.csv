@@ -1,0 +1,33 @@
+name,plan,config_hash,model,optimizer,lr,weight_decay,batch_size,epochs,patience,schedule,select_by,loss,label_smoothing,shuffle,balance,labels,train_events,train_mics,fold_holdout,fold_select,wave_norm,wave_highpass_hz,mel_n_fft,mel_hop,mel_n_mels,mel_fmin,mel_db_ref,mel_pcen,mel_scale,model_params,device,seeds
+c_hgb_stats,—,eb36ad2bfda2,classical_hgb,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""features"": ""stats"", ""kind"": ""hgb""}",cpu,5
+c_hgb_statsq,—,f939e612d995,classical_hgb,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""features"": ""statsq"", ""kind"": ""hgb""}",cpu,5
+c_logreg_stats,—,a42b7673f361,classical_logreg,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""features"": ""stats"", ""kind"": ""logreg""}",cpu,1
+c_logreg_statsq,—,3bc79c43513e,classical_logreg,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""features"": ""statsq"", ""kind"": ""logreg""}",cpu,1
+c_rf_stats,—,34c49d833cc0,classical_rf,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""features"": ""stats"", ""kind"": ""rf""}",cpu,5
+c_rf_statsq,—,6ce7abbf0f94,classical_rf,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""features"": ""statsq"", ""kind"": ""rf""}",cpu,5
+c_svm_stats,—,6570c7c1c20e,classical_svm,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""features"": ""stats"", ""kind"": ""svm""}",cpu,5
+m_attention,00_methods.json,53fe77d3999a,attention,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,{},cuda,5
+m_delta_cnn,00_methods.json,0056a8683acc,delta_cnn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,{},cuda,5
+m_mel_gru,00_methods.json,a2fa3e0b78b7,mel_gru,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,{},cuda,5
+m_resnet1d,00_methods.json,bfff07356e57,resnet1d,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,{},cuda,5
+m_tcn,00_methods.json,eba7f5cf39d0,tcn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,{},cuda,5
+m_whitened_cnn,00_methods.json,a057431ffdfa,whitened_cnn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,{},cuda,5
+v_attention_big,01_variants.json,31de342aef0b,attention,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""dim"": 128, ""layers"": 3}",cuda,5
+v_attention_drop,01_variants.json,471a9caad5b5,attention,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""dropout"": 0.3}",cuda,5
+v_attention_small,01_variants.json,4a28cc2dc490,attention,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""dim"": 32, ""heads"": 2, ""layers"": 1}",cuda,5
+v_delta_cnn_drop,01_variants.json,dc0122a8845d,delta_cnn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""dropout"": 0.3}",cuda,5
+v_delta_cnn_scaled,01_variants.json,f85dacc1d36d,delta_cnn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,band,{},cuda,5
+v_mel_gru_big,01_variants.json,606a41d2edc9,mel_gru,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""hidden"": 128, ""layers"": 3}",cuda,5
+v_mel_gru_drop0,01_variants.json,9222c94da525,mel_gru,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""dropout"": 0.0}",cuda,5
+v_mel_gru_nonorm,01_variants.json,33c8673ddd03,mel_gru,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""window_norm"": false}",cuda,5
+v_mel_gru_small,01_variants.json,097df497fe44,mel_gru,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""hidden"": 32, ""layers"": 1}",cuda,5
+v_resnet1d_deep,01_variants.json,720f8eeb3290,resnet1d,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""blocks"": 3, ""channels"": [16, 32, 64, 64, 128]}",cuda,5
+v_resnet1d_drop,01_variants.json,b9c9266ea407,resnet1d,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""dropout"": 0.3}",cuda,5
+v_resnet1d_wide,01_variants.json,f02bcfbe015d,resnet1d,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""channels"": [32, 64, 128, 128]}",cuda,5
+v_tcn_drop0,01_variants.json,074d38fc1b0d,tcn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""dropout"": 0.0}",cuda,5
+v_tcn_levels6,01_variants.json,c2397cbce04d,tcn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""levels"": 6}",cuda,5
+v_tcn_wide,01_variants.json,9cc6ae5944ec,tcn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""channels"": 48, ""stem_channels"": [24, 48]}",cuda,5
+v_whitened_cnn_drop,01_variants.json,1355e82ea0ca,whitened_cnn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""dropout"": 0.3}",cuda,5
+v_whitened_cnn_scaled,01_variants.json,c0f7f4c166ca,whitened_cnn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,band,{},cuda,5
+v_whitened_cnn_w15,01_variants.json,a0d52d98a727,whitened_cnn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""width"": 15}",cuda,5
+v_whitened_cnn_w5,01_variants.json,91e7e40af103,whitened_cnn,adam,0.001,0.0,32,12,,none,val_loss,bce,0.0,generator,drop_1to1,true,,,,,none,,1024,512,64,0,max,False,none,"{""width"": 5}",cuda,5

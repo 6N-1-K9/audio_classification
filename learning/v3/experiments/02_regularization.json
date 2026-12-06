@@ -1,0 +1,140 @@
+{
+ "description": "E2. Регуляризация: dropout {0.25, 0.5} в свёрточных блоках; сглаживание меток 0.1; нормировка слоёв: без нормировки и GroupNorm вместо BatchNorm.",
+ "runs": [
+  {
+   "name": "e2_1d_drop0.25",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    }
+   }
+  },
+  {
+   "name": "e2_1d_drop0.5",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "dropout": 0.5
+    }
+   }
+  },
+  {
+   "name": "e2_1d_ls0.1",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "label_smoothing": 0.1
+    }
+   }
+  },
+  {
+   "name": "e2_1d_norm-none",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "norm": "none"
+    }
+   }
+  },
+  {
+   "name": "e2_1d_norm-group",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "norm": "group"
+    }
+   }
+  },
+  {
+   "name": "e2_2d_drop0.25",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    }
+   }
+  },
+  {
+   "name": "e2_2d_drop0.5",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.5
+    }
+   }
+  },
+  {
+   "name": "e2_2d_ls0.1",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "label_smoothing": 0.1
+    }
+   }
+  },
+  {
+   "name": "e2_2d_norm-none",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "norm": "none"
+    }
+   }
+  },
+  {
+   "name": "e2_2d_norm-group",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "norm": "group"
+    }
+   }
+  },
+  {
+   "name": "e2_crnn_drop0.25",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "dropout": 0.25
+    }
+   }
+  },
+  {
+   "name": "e2_crnn_drop0.5",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "dropout": 0.5
+    }
+   }
+  },
+  {
+   "name": "e2_crnn_ls0.1",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "label_smoothing": 0.1
+    }
+   }
+  },
+  {
+   "name": "e2_crnn_norm-none",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "norm": "none"
+    }
+   }
+  },
+  {
+   "name": "e2_crnn_norm-group",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "norm": "group"
+    }
+   }
+  }
+ ]
+}

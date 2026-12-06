@@ -1,0 +1,330 @@
+{
+  "name": "e1_1d_sgd-lr0.01",
+  "engine_version": "3.1",
+  "seed": 2024,
+  "config_hash": "ae479ede79e1",
+  "model": "1d_cnn",
+  "threshold": 0.6,
+  "best_epoch": 11,
+  "epochs_run": 12,
+  "seconds": 20.77983784675598,
+  "train_fit": {
+    "loss": 0.12309006601572037,
+    "accuracy": 0.9460847240051348,
+    "drone_recall": 1.0,
+    "background_recall": 0.8921694480102695,
+    "mean_probability_drone": 0.9895041025648986,
+    "mean_probability_no_drone": 0.12056114624335401
+  },
+  "train_fit_final": {
+    "loss": 0.1362958401441574,
+    "accuracy": 0.9449614890885751,
+    "drone_recall": 0.9996790757381258,
+    "background_recall": 0.8902439024390244,
+    "mean_probability_drone": 0.9908688105594974,
+    "mean_probability_no_drone": 0.1095627836552182
+  },
+  "model_cost": {
+    "params": 16273,
+    "macs": 5632064,
+    "activation_bytes": 720260
+  },
+  "select": {
+    "windows": 2102,
+    "drone_windows": 1051,
+    "f1": 0.9420491423273065,
+    "roc_auc": 0.9832183747796716
+  },
+  "data": {
+    "train": {
+      "drone": 3116,
+      "no_drone": 3116
+    },
+    "events": [
+      "Ed_3p_10_H00_N_C_nw_ev1",
+      "Ed_3p_10_H00_N_C_nw_ev2",
+      "Ed_3p_10_H00_N_C_nw_ev3",
+      "Ed_Fp_10_F15_N_W_dw_ev1",
+      "Ed_Fp_10_F15_N_W_dw_ev2",
+      "Ed_Fp_10_F15_N_W_dw_ev3",
+      "Ed_M3_10_F15_N_E_dw_ev1",
+      "Ed_M3_10_F15_N_E_dw_ev2",
+      "Ed_M3_10_F15_N_E_dw_ev3",
+      "Ed_M3_10_F15_N_E_dw_ev4",
+      "Ed_M3_10_F15_N_E_dw_ev5",
+      "Ed_Yn_10_H00_Y_C_nw_ev1"
+    ],
+    "balance": "drop_1to1",
+    "labels": "true",
+    "fold": null
+  },
+  "val": {
+    "windows": 2102,
+    "drone_windows": 1051,
+    "no_drone_windows": 1051,
+    "confusion": {
+      "tp": 1016,
+      "fp": 90,
+      "fn": 35,
+      "tn": 961
+    },
+    "precision": 0.918625678119349,
+    "recall": 0.966698382492864,
+    "f1": 0.9420491423273065,
+    "roc_auc": 0.9832183747796716,
+    "recall_at_fpr": {
+      "0.01": 0.7269267364414843,
+      "0.05": 0.8962892483349191
+    },
+    "false_alarms": {
+      "monitored_hours": 0.1626388888888889,
+      "fp_windows": 90,
+      "flashes": 35,
+      "fp_windows_per_hour": 553.3731853116994,
+      "flashes_per_hour": 215.200683176772
+    },
+    "mean_probability_drone": 0.9461584813417876,
+    "mean_probability_no_drone": 0.1279268640134847,
+    "event_recall": {
+      "Ed_3p_10_F15_N_W_dw_ev1": 1.0,
+      "Ed_3p_10_F15_N_W_dw_ev2": 1.0,
+      "Ed_3p_10_F15_N_W_dw_ev3": 1.0,
+      "Ed_M3_10_H00_N_C_nw_ev1": 0.8994252873563219
+    },
+    "mic_recall": {
+      "M1": 1.0,
+      "M2": 1.0,
+      "M3": 1.0,
+      "M4": 0.8376068376068376,
+      "M5": 0.8728813559322034,
+      "M6": 0.9914529914529915,
+      "M7": 1.0,
+      "M8": 1.0,
+      "M9": 1.0
+    },
+    "category_alarm_share": {
+      "airplane": 0.0,
+      "car_horn": 0.24615384615384617,
+      "chainsaw": 0.027777777777777776,
+      "chirping_birds": 0.125,
+      "cow": 0.013888888888888888,
+      "crickets": 0.2777777777777778,
+      "dog": 0.208955223880597,
+      "engine": 0.014925373134328358,
+      "helicopter": 0.029411764705882353,
+      "insects": 0.09230769230769231,
+      "rain": 0.1111111111111111,
+      "siren": 0.11267605633802817,
+      "train": 0.0,
+      "vacuum_cleaner": 0.041666666666666664,
+      "wind": 0.0
+    }
+  },
+  "test": {
+    "windows": 2108,
+    "drone_windows": 1054,
+    "no_drone_windows": 1054,
+    "confusion": {
+      "tp": 1034,
+      "fp": 112,
+      "fn": 20,
+      "tn": 942
+    },
+    "precision": 0.9022687609075044,
+    "recall": 0.9810246679316889,
+    "f1": 0.9400000000000001,
+    "roc_auc": 0.9911514461939517,
+    "recall_at_fpr": {
+      "0.01": 0.8538899430740038,
+      "0.05": 0.9411764705882353
+    },
+    "false_alarms": {
+      "monitored_hours": 0.16319444444444445,
+      "fp_windows": 112,
+      "flashes": 36,
+      "fp_windows_per_hour": 686.2978723404256,
+      "flashes_per_hour": 220.59574468085106
+    },
+    "mean_probability_drone": 0.9677110079470916,
+    "mean_probability_no_drone": 0.13442810811317205,
+    "event_recall": {
+      "Ed_M3_10_H00_Y_C_nw_ev1": 0.9190283400809717,
+      "Ed_Yn_10_F15_Y_W_dw_ev1": 1.0,
+      "Ed_Yn_10_F15_Y_W_dw_ev2": 1.0,
+      "Ed_Yn_10_F15_Y_W_dw_ev3": 1.0
+    },
+    "mic_recall": {
+      "M1": 1.0,
+      "M2": 0.9916666666666667,
+      "M3": 0.9724770642201835,
+      "M4": 0.9363636363636364,
+      "M5": 0.9739130434782609,
+      "M6": 0.9911504424778761,
+      "M7": 0.9831932773109243,
+      "M8": 0.9754098360655737,
+      "M9": 1.0
+    },
+    "category_alarm_share": {
+      "airplane": 0.09722222222222222,
+      "car_horn": 0.16363636363636364,
+      "chainsaw": 0.013888888888888888,
+      "chirping_birds": 0.2638888888888889,
+      "cow": 0.2714285714285714,
+      "crickets": 0.125,
+      "dog": 0.16923076923076924,
+      "engine": 0.2222222222222222,
+      "helicopter": 0.06944444444444445,
+      "insects": 0.06944444444444445,
+      "rain": 0.0,
+      "siren": 0.0,
+      "train": 0.041666666666666664,
+      "vacuum_cleaner": 0.1111111111111111,
+      "wind": 0.0
+    }
+  },
+  "val_full": {
+    "windows": 2113,
+    "drone_windows": 1062,
+    "no_drone_windows": 1051,
+    "confusion": {
+      "tp": 1027,
+      "fp": 90,
+      "fn": 35,
+      "tn": 961
+    },
+    "precision": 0.9194270367054611,
+    "recall": 0.9670433145009416,
+    "f1": 0.9426342358880221,
+    "roc_auc": 0.9833070826636277,
+    "recall_at_fpr": {
+      "0.01": 0.7278719397363466,
+      "0.05": 0.8973634651600754
+    },
+    "false_alarms": {
+      "monitored_hours": 0.1626388888888889,
+      "fp_windows": 90,
+      "flashes": 35,
+      "fp_windows_per_hour": 553.3731853116994,
+      "flashes_per_hour": 215.200683176772
+    },
+    "mean_probability_drone": 0.9465560622078326,
+    "mean_probability_no_drone": 0.1279268640134847,
+    "event_recall": {
+      "Ed_3p_10_F15_N_W_dw_ev1": 1.0,
+      "Ed_3p_10_F15_N_W_dw_ev2": 1.0,
+      "Ed_3p_10_F15_N_W_dw_ev3": 1.0,
+      "Ed_M3_10_H00_N_C_nw_ev1": 0.9002849002849003
+    },
+    "mic_recall": {
+      "M1": 1.0,
+      "M2": 1.0,
+      "M3": 1.0,
+      "M4": 0.8389830508474576,
+      "M5": 0.8728813559322034,
+      "M6": 0.9915254237288136,
+      "M7": 1.0,
+      "M8": 1.0,
+      "M9": 1.0
+    },
+    "category_alarm_share": {
+      "airplane": 0.0,
+      "car_horn": 0.24615384615384617,
+      "chainsaw": 0.027777777777777776,
+      "chirping_birds": 0.125,
+      "cow": 0.013888888888888888,
+      "crickets": 0.2777777777777778,
+      "dog": 0.208955223880597,
+      "engine": 0.014925373134328358,
+      "helicopter": 0.029411764705882353,
+      "insects": 0.09230769230769231,
+      "rain": 0.1111111111111111,
+      "siren": 0.11267605633802817,
+      "train": 0.0,
+      "vacuum_cleaner": 0.041666666666666664,
+      "wind": 0.0
+    }
+  },
+  "test_full": {
+    "windows": 2602,
+    "drone_windows": 1548,
+    "no_drone_windows": 1054,
+    "confusion": {
+      "tp": 1517,
+      "fp": 112,
+      "fn": 31,
+      "tn": 942
+    },
+    "precision": 0.9312461632903621,
+    "recall": 0.9799741602067183,
+    "f1": 0.9549889833175952,
+    "roc_auc": 0.9914249395682254,
+    "recall_at_fpr": {
+      "0.01": 0.8546511627906976,
+      "0.05": 0.9444444444444444
+    },
+    "false_alarms": {
+      "monitored_hours": 0.16319444444444445,
+      "fp_windows": 112,
+      "flashes": 36,
+      "fp_windows_per_hour": 686.2978723404256,
+      "flashes_per_hour": 220.59574468085106
+    },
+    "mean_probability_drone": 0.9685673891525783,
+    "mean_probability_no_drone": 0.13442810811317205,
+    "event_recall": {
+      "Ed_M3_10_H00_Y_C_nw_ev1": 0.9145299145299145,
+      "Ed_Yn_10_F15_Y_W_dw_ev1": 1.0,
+      "Ed_Yn_10_F15_Y_W_dw_ev2": 0.9974160206718347,
+      "Ed_Yn_10_F15_Y_W_dw_ev3": 1.0
+    },
+    "mic_recall": {
+      "M1": 1.0,
+      "M2": 0.9825581395348837,
+      "M3": 0.9593023255813954,
+      "M4": 0.9534883720930233,
+      "M5": 0.9767441860465116,
+      "M6": 0.9883720930232558,
+      "M7": 0.9767441860465116,
+      "M8": 0.9825581395348837,
+      "M9": 1.0
+    },
+    "category_alarm_share": {
+      "airplane": 0.09722222222222222,
+      "car_horn": 0.16363636363636364,
+      "chainsaw": 0.013888888888888888,
+      "chirping_birds": 0.2638888888888889,
+      "cow": 0.2714285714285714,
+      "crickets": 0.125,
+      "dog": 0.16923076923076924,
+      "engine": 0.2222222222222222,
+      "helicopter": 0.06944444444444445,
+      "insects": 0.06944444444444445,
+      "rain": 0.0,
+      "siren": 0.0,
+      "train": 0.041666666666666664,
+      "vacuum_cleaner": 0.1111111111111111,
+      "wind": 0.0
+    }
+  },
+  "fold": null,
+  "probe": {
+    "train": {
+      "windows": 27,
+      "alarm_share": 1.0,
+      "mean_probability": 0.9884474807315402,
+      "roc_auc_vs_drone": 0.5804952261042913
+    },
+    "val": {
+      "windows": 252,
+      "alarm_share": 1.0,
+      "mean_probability": 0.9992035154312376,
+      "roc_auc_vs_drone": 0.260352210564075
+    },
+    "test": {
+      "windows": 324,
+      "alarm_share": 1.0,
+      "mean_probability": 0.9966752223762465,
+      "roc_auc_vs_drone": 0.3762989680033177
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "final_s2p_2d",
+  "config": {
+    "model": "2d_cnn",
+    "model_params": {},
+    "device": "cuda",
+    "input": {
+      "wave": {
+        "norm": "none",
+        "highpass_hz": null
+      },
+      "mel": {
+        "n_fft": 1024,
+        "hop": 512,
+        "n_mels": 128,
+        "fmin": 0,
+        "db_ref": "1.0",
+        "pcen": false,
+        "scale": "global"
+      }
+    },
+    "data": {
+      "balance": "drop_1to1",
+      "labels": "true",
+      "train_events": null,
+      "train_mics": null,
+      "fold": null
+    },
+    "train": {
+      "optimizer": "adam",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "momentum": 0.9,
+      "batch_size": 32,
+      "epochs": 12,
+      "patience": null,
+      "min_delta": 0.0,
+      "schedule": "none",
+      "select_by": "val_loss",
+      "loss": "bce",
+      "label_smoothing": 0.0,
+      "grad_clip": null,
+      "shuffle": "generator"
+    },
+    "seeds": [
+      101,
+      211,
+      307,
+      401,
+      503,
+      601,
+      701,
+      809,
+      907,
+      1009
+    ],
+    "keep_checkpoint": true
+  },
+  "config_hash": "1a1105ebd7e6"
+}

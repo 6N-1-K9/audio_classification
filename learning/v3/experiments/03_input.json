@@ -1,0 +1,365 @@
+{
+ "description": "E3. Вход: сырая волна — нормировка громкости окна (rms, peak) и фильтр верхних частот (150, 300 Гц); Log-Mel — нормировка карт по train (скаляр и по полосам), абсолютные децибелы вместо относительных, PCEN, 32 и 128 полос, n_fft {256, 512, 2048}, шаг 256, нижняя граница полос 150 и 300 Гц.",
+ "runs": [
+  {
+   "name": "e3_1d_wave-rms",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "norm": "rms"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_1d_wave-peak",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "norm": "peak"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_1d_hp150",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_1d_hp300",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "highpass_hz": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_scl-global",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_scl-band",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_db-abs",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_db-abs-scl",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_pcen",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_pcen-scl",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "pcen": true,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_mel32",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_mels": 32
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_mel128",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_fft512",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_fft": 512,
+      "hop": 256
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_fft2048",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_fft": 2048
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_fft256",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_hop256",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "hop": 256
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_fmin150",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 150
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_2d_fmin300",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_scl-global",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_scl-band",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_db-abs",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_db-abs-scl",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_pcen",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_pcen-scl",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "pcen": true,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_mel32",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "n_mels": 32
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_mel128",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_fft512",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "n_fft": 512,
+      "hop": 256
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_fft2048",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "n_fft": 2048
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_fft256",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_hop256",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "hop": 256
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_fmin150",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "fmin": 150
+     }
+    }
+   }
+  },
+  {
+   "name": "e3_crnn_fmin300",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "fmin": 300
+     }
+    }
+   }
+  }
+ ]
+}

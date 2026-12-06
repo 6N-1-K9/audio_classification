@@ -1,0 +1,20 @@
+признаки: {'n_fft': 1024, 'hop': 512, 'n_mels': 64, 'fmin': 0, 'db_ref': 'max', 'pcen': False}
+признаки: {'n_fft': 1024, 'hop': 512, 'n_mels': 64, 'fmin': 150, 'db_ref': 'max', 'pcen': False}
+признаки: {'n_fft': 1024, 'hop': 512, 'n_mels': 64, 'fmin': 300, 'db_ref': 'max', 'pcen': False}
+фолдов 2; устройство cuda
+наборов обучения 48 × моделей 3
+  [    97 с] 10/48: кривая Ed_3p_10_F15_N_W_dw_ev3 события 4, микрофоны 3, негативы 1.0, fmin 0
+  [   345 с] 20/48: кривая Ed_3p_10_F15_N_W_dw_ev3 события 14, микрофоны 3, негативы 1.0, fmin 0
+  [   937 с] 30/48: итог Ed_Yn_10_F15_Y_W_dw_ev3 события 2, микрофоны 3, негативы 1.0, fmin 0
+  [  1012 с] 40/48: итог Ed_Yn_10_F15_Y_W_dw_ev3 события 8, микрофоны 1, негативы 1.0, fmin 0
+  [  1142 с] 48/48: итог Ed_Yn_10_F15_Y_W_dw_ev3 события 14, микрофоны 9, негативы 1.0, fmin 0
+Traceback (most recent call last):
+  File "/home/n1k/Документы/проект/audio_classification/learning/v5/diagnostics/honest_curves.py", line 317, in <module>
+    main()
+    ~~~~^^
+  File "/home/n1k/Документы/проект/audio_classification/learning/v5/diagnostics/honest_curves.py", line 313, in main
+    print(f"готово: {len(results)} прогонов за {time.time() - started:.0f} с → {out.relative_to(V5.parent)}")
+                                                                                ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 489, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'learning/v5/results/honest_curves_part2-5.csv' is not in the subpath of '/home/n1k/Документы/проект/audio_classification/learning'

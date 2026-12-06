@@ -1,0 +1,58 @@
+{
+  "name": "lc_s2p_crnn_k4_d2",
+  "config": {
+    "model": "crnn",
+    "model_params": {},
+    "device": "cuda",
+    "input": {
+      "wave": {
+        "norm": "none",
+        "highpass_hz": null
+      },
+      "mel": {
+        "n_fft": 1024,
+        "hop": 512,
+        "n_mels": 128,
+        "fmin": 0,
+        "db_ref": "1.0",
+        "pcen": false,
+        "scale": "none"
+      }
+    },
+    "data": {
+      "balance": "none",
+      "labels": "true",
+      "train_events": [
+        "Ed_3p_10_H00_N_C_nw_ev3",
+        "Ed_Fp_10_F15_N_W_dw_ev3",
+        "Ed_M3_10_F15_N_E_dw_ev5",
+        "Ed_Yn_10_H00_Y_C_nw_ev1"
+      ],
+      "train_mics": null,
+      "fold": null
+    },
+    "train": {
+      "optimizer": "adam",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "momentum": 0.9,
+      "batch_size": 32,
+      "epochs": 12,
+      "patience": null,
+      "min_delta": 0.0,
+      "schedule": "none",
+      "select_by": "val_loss",
+      "loss": "balanced",
+      "label_smoothing": 0.0,
+      "grad_clip": null,
+      "shuffle": "generator"
+    },
+    "seeds": [
+      42,
+      7,
+      123
+    ],
+    "keep_checkpoint": false
+  },
+  "config_hash": "ab5751681e07"
+}

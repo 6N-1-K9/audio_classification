@@ -1,0 +1,636 @@
+{
+ "description": "Стадия 2, дорожка «протокол»: комбинации факторов, значимо улучшивших val F1 по одному (пары и все вместе); отбор по val, test не участвует.",
+ "runs": [
+  {
+   "name": "s2p_1d_head-max__norm-group",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max",
+     "norm": "group"
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs__drop0.25",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0"
+     }
+    },
+    "model_params": {
+     "dropout": 0.25
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs__fmin300",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "fmin": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs__hop256",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "hop": 256
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs__fft256",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs__mel128",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs__pcen",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs__pcen-scl",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "pcen": true,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs__scl-band",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs-scl__drop0.25",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global"
+     }
+    },
+    "model_params": {
+     "dropout": 0.25
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs-scl__fmin300",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "fmin": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs-scl__hop256",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "hop": 256
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs-scl__fft256",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs-scl__mel128",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_db-abs-scl__pcen",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_drop0.25__fmin300",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    },
+    "input": {
+     "mel": {
+      "fmin": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_drop0.25__hop256",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    },
+    "input": {
+     "mel": {
+      "hop": 256
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_drop0.25__fft256",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    },
+    "input": {
+     "mel": {
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_drop0.25__mel128",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    },
+    "input": {
+     "mel": {
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_drop0.25__pcen",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    },
+    "input": {
+     "mel": {
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_drop0.25__pcen-scl",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    },
+    "input": {
+     "mel": {
+      "pcen": true,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_drop0.25__scl-band",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "dropout": 0.25
+    },
+    "input": {
+     "mel": {
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fmin300__hop256",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "hop": 256
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fmin300__fft256",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fmin300__mel128",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fmin300__pcen",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fmin300__pcen-scl",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "pcen": true,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fmin300__scl-band",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_hop256__mel128",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "hop": 256,
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_hop256__pcen",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "hop": 256,
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_hop256__pcen-scl",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "hop": 256,
+      "pcen": true,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_hop256__scl-band",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "hop": 256,
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fft256__mel128",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_fft": 256,
+      "hop": 128,
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fft256__pcen",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_fft": 256,
+      "hop": 128,
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fft256__pcen-scl",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_fft": 256,
+      "hop": 128,
+      "pcen": true,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_fft256__scl-band",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_fft": 256,
+      "hop": 128,
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_mel128__pcen",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_mels": 128,
+      "pcen": true
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_mel128__pcen-scl",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_mels": 128,
+      "pcen": true,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_mel128__scl-band",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_mels": 128,
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_2d_pcen__scl-band",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "pcen": true,
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_db-abs__fmin300",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "fmin": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_db-abs__fft256",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_db-abs__mel128",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_db-abs-scl__fmin300",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "fmin": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_db-abs-scl__fft256",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_db-abs-scl__mel128",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_fmin300__fft256",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "n_fft": 256,
+      "hop": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_fmin300__mel128",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2p_crnn_fft256__mel128",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "n_fft": 256,
+      "hop": 128,
+      "n_mels": 128
+     }
+    }
+   }
+  }
+ ]
+}

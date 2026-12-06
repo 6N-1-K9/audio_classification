@@ -1,0 +1,352 @@
+{
+ "description": "E4. Форма: 1D CNN — ширина {8,24,32}, ядро первого слоя {32,128,256}, шаг 4, глубина 4 и 5 блоков, средний пулинг, головы max и avg+max; 2D CNN — ширина, глубина, ядро 5, пулинг, голова; CRNN — скрытый размер {32,96}, двунаправленная GRU, усреднение по времени, два слоя.",
+ "runs": [
+  {
+   "name": "e4_1d_ch32-64-128",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      32,
+      64,
+      128
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_ch24-48-96",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      24,
+      48,
+      96
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_ch8-16-32",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      8,
+      16,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_k32",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "kernels": [
+      32,
+      9,
+      5
+     ],
+     "paddings": [
+      14,
+      4,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_k128",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "kernels": [
+      128,
+      9,
+      5
+     ],
+     "paddings": [
+      60,
+      4,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_k256",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "kernels": [
+      256,
+      9,
+      5
+     ],
+     "paddings": [
+      124,
+      4,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_stride4",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "strides": [
+      4,
+      1,
+      1
+     ],
+     "paddings": [
+      30,
+      4,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_depth4",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      64,
+      128
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      2,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_depth5-rf",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_1d_pool-avg",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "e4_1d_head-max",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max"
+    }
+   }
+  },
+  {
+   "name": "e4_1d_head-avgmax",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "avgmax"
+    }
+   }
+  },
+  {
+   "name": "e4_2d_ch32-64-128",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "channels": [
+      32,
+      64,
+      128
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_2d_ch8-16-32",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "channels": [
+      8,
+      16,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_2d_depth4",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64
+     ],
+     "kernels": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "pools": [
+      2,
+      2,
+      2,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_2d_k5",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "kernels": [
+      5,
+      5,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "e4_2d_pool-avg",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "e4_2d_head-avgmax",
+   "config": {
+    "model": "2d_cnn",
+    "model_params": {
+     "head": "avgmax"
+    }
+   }
+  },
+  {
+   "name": "e4_crnn_h32",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "hidden": 32
+    }
+   }
+  },
+  {
+   "name": "e4_crnn_h96",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "hidden": 96
+    }
+   }
+  },
+  {
+   "name": "e4_crnn_bi",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "bidirectional": true
+    }
+   }
+  },
+  {
+   "name": "e4_crnn_head-mean",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "head": "mean"
+    }
+   }
+  },
+  {
+   "name": "e4_crnn_layers2",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "rnn_layers": 2
+    }
+   }
+  }
+ ]
+}

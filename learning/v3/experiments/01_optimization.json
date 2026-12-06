@@ -1,0 +1,407 @@
+{
+ "description": "E1. Оптимизация: lr {1e-4, 3e-4, 3e-3} против базовой 1e-3; AdamW с weight decay {1e-3, 1e-2, 1e-1}; SGD с моментом (lr 1e-2, 1e-1); батч {16, 64, 128} против 32; бюджет 30 эпох с ранней остановкой; расписания cosine и onecycle на 30 эпох.",
+ "runs": [
+  {
+   "name": "e1_1d_lr0.0001",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "lr": 0.0001
+    }
+   }
+  },
+  {
+   "name": "e1_1d_lr0.0003",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "lr": 0.0003
+    }
+   }
+  },
+  {
+   "name": "e1_1d_lr0.003",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "lr": 0.003
+    }
+   }
+  },
+  {
+   "name": "e1_1d_adamw-wd0.001",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.001
+    }
+   }
+  },
+  {
+   "name": "e1_1d_adamw-wd0.01",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.01
+    }
+   }
+  },
+  {
+   "name": "e1_1d_adamw-wd0.1",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.1
+    }
+   }
+  },
+  {
+   "name": "e1_1d_sgd-lr0.01",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.01
+    }
+   }
+  },
+  {
+   "name": "e1_1d_sgd-lr0.1",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    }
+   }
+  },
+  {
+   "name": "e1_1d_batch16",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "batch_size": 16
+    }
+   }
+  },
+  {
+   "name": "e1_1d_batch64",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "batch_size": 64
+    }
+   }
+  },
+  {
+   "name": "e1_1d_batch128",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "batch_size": 128
+    }
+   }
+  },
+  {
+   "name": "e1_1d_ep30",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "epochs": 30,
+     "patience": 8
+    }
+   }
+  },
+  {
+   "name": "e1_1d_cos30",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "epochs": 30,
+     "schedule": "cosine"
+    }
+   }
+  },
+  {
+   "name": "e1_1d_onec30",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "epochs": 30,
+     "schedule": "onecycle"
+    }
+   }
+  },
+  {
+   "name": "e1_2d_lr0.0001",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "lr": 0.0001
+    }
+   }
+  },
+  {
+   "name": "e1_2d_lr0.0003",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "lr": 0.0003
+    }
+   }
+  },
+  {
+   "name": "e1_2d_lr0.003",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "lr": 0.003
+    }
+   }
+  },
+  {
+   "name": "e1_2d_adamw-wd0.001",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.001
+    }
+   }
+  },
+  {
+   "name": "e1_2d_adamw-wd0.01",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.01
+    }
+   }
+  },
+  {
+   "name": "e1_2d_adamw-wd0.1",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.1
+    }
+   }
+  },
+  {
+   "name": "e1_2d_sgd-lr0.01",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.01
+    }
+   }
+  },
+  {
+   "name": "e1_2d_sgd-lr0.1",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    }
+   }
+  },
+  {
+   "name": "e1_2d_batch16",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "batch_size": 16
+    }
+   }
+  },
+  {
+   "name": "e1_2d_batch64",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "batch_size": 64
+    }
+   }
+  },
+  {
+   "name": "e1_2d_batch128",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "batch_size": 128
+    }
+   }
+  },
+  {
+   "name": "e1_2d_ep30",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "epochs": 30,
+     "patience": 8
+    }
+   }
+  },
+  {
+   "name": "e1_2d_cos30",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "epochs": 30,
+     "schedule": "cosine"
+    }
+   }
+  },
+  {
+   "name": "e1_2d_onec30",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "epochs": 30,
+     "schedule": "onecycle"
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_lr0.0001",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "lr": 0.0001
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_lr0.0003",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "lr": 0.0003
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_lr0.003",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "lr": 0.003
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_adamw-wd0.001",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.001
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_adamw-wd0.01",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.01
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_adamw-wd0.1",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "optimizer": "adamw",
+     "weight_decay": 0.1
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_sgd-lr0.01",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.01
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_sgd-lr0.1",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_batch16",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "batch_size": 16
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_batch64",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "batch_size": 64
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_batch128",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "batch_size": 128
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_ep30",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "epochs": 30,
+     "patience": 8
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_cos30",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "epochs": 30,
+     "schedule": "cosine"
+    }
+   }
+  },
+  {
+   "name": "e1_crnn_onec30",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "epochs": 30,
+     "schedule": "onecycle"
+    }
+   }
+  }
+ ]
+}

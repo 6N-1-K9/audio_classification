@@ -1,0 +1,80 @@
+Сверка 1 пройдена: список отброса позитивов совпадает с v2 (train — 414, val — 11, test — 494)
+Сверка 2 пройдена: чекпойнты v2 трёх архитектур загружаются строго, выходы v3 и v2 совпадают бит в бит
+Сверка 3 пройдена: 2273 карт Log-Mel совпадают с диском бит в бит
+[seed 42] эпоха 01 | train=0.3032 | select=0.2788 | auc=0.9516
+[seed 42] эпоха 02 | train=0.2044 | select=0.3027 | auc=0.9668
+[seed 42] эпоха 03 | train=0.1580 | select=0.2106 | auc=0.9875
+[seed 42] эпоха 04 | train=0.1352 | select=0.1429 | auc=0.9879
+[seed 42] эпоха 05 | train=0.1181 | select=0.1491 | auc=0.9855
+[seed 42] эпоха 06 | train=0.1161 | select=0.2296 | auc=0.9880
+[seed 42] эпоха 07 | train=0.0967 | select=0.0960 | auc=0.9948
+[seed 42] эпоха 08 | train=0.1012 | select=0.3474 | auc=0.9882
+[seed 42] эпоха 09 | train=0.0959 | select=0.4570 | auc=0.9832
+[seed 42] эпоха 10 | train=0.1009 | select=0.2541 | auc=0.9883
+[seed 42] эпоха 11 | train=0.0877 | select=0.1367 | auc=0.9869
+[seed 42] эпоха 12 | train=0.0778 | select=0.6955 | auc=0.9901
+[1d_cnn seed 42] готово: эпоха 7, порог 0.65, F1 val/test = 0.981/0.960, 73 с
+[seed 42] эпоха 01 | train=0.3671 | val=0.7932
+[seed 42] эпоха 02 | train=0.1606 | val=0.3381
+[seed 42] эпоха 03 | train=0.1154 | val=0.4992
+[seed 42] эпоха 04 | train=0.0946 | val=0.4450
+[seed 42] эпоха 05 | train=0.0808 | val=1.0733
+[seed 42] эпоха 06 | train=0.0699 | val=0.4692
+[seed 42] эпоха 07 | train=0.0736 | val=0.9991
+[seed 42] эпоха 08 | train=0.0516 | val=1.1919
+[seed 42] эпоха 09 | train=0.0540 | val=1.0591
+[seed 42] эпоха 10 | train=0.0572 | val=0.2688
+[seed 42] эпоха 11 | train=0.0473 | val=0.7172
+[seed 42] эпоха 12 | train=0.0394 | val=0.7265
+v2 2d_cnn seed 42: порог 0.15, F1 val/test 0.923698/0.922870
+Сверка 4 (1d_cnn): эпох 12/12, макс. |Δ| train_loss 0.00e+00, val_loss 0.00e+00, вероятности окон 5.07e-07
+    threshold: v2 0.650000 — v3 0.650000 (|Δ| 0.00e+00)
+    val_f1: v2 0.981114 — v3 0.981114 (|Δ| 0.00e+00)
+    test_f1: v2 0.959773 — v3 0.959773 (|Δ| 0.00e+00)
+    val_auc: v2 0.994804 — v3 0.994804 (|Δ| 0.00e+00)
+    test_auc: v2 0.985704 — v3 0.985704 (|Δ| 0.00e+00)
+Сверка 4 пройдена для 1d_cnn
+[seed 42] эпоха 01 | train=0.3671 | select=0.7932 | auc=0.8832
+[seed 42] эпоха 02 | train=0.1606 | select=0.3381 | auc=0.9395
+[seed 42] эпоха 03 | train=0.1154 | select=0.4992 | auc=0.9380
+[seed 42] эпоха 04 | train=0.0946 | select=0.4450 | auc=0.9396
+[seed 42] эпоха 05 | train=0.0808 | select=1.0733 | auc=0.8948
+[seed 42] эпоха 06 | train=0.0699 | select=0.4692 | auc=0.9429
+[seed 42] эпоха 07 | train=0.0736 | select=0.9991 | auc=0.9610
+[seed 42] эпоха 08 | train=0.0516 | select=1.1919 | auc=0.9492
+[seed 42] эпоха 09 | train=0.0540 | select=1.0591 | auc=0.9525
+[seed 42] эпоха 10 | train=0.0572 | select=0.2688 | auc=0.9614
+[seed 42] эпоха 11 | train=0.0473 | select=0.7172 | auc=0.9207
+[seed 42] эпоха 12 | train=0.0394 | select=0.7265 | auc=0.8946
+[2d_cnn seed 42] готово: эпоха 10, порог 0.15, F1 val/test = 0.924/0.923, 54 с
+Traceback (most recent call last):
+  File "/home/n1k/Документы/проект/audio_classification/learning/v3/checks/v2_reference.py", line 31, in <module>
+    main(sys.argv[1], sys.argv[2], int(sys.argv[3]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/n1k/Документы/проект/audio_classification/learning/v3/checks/v2_reference.py", line 21, in main
+    v2_train.train_one(arch, v2_train.ARCHS[arch], splits, seed, v2_train.DEFAULT_EPOCHS,
+                             ~~~~~~~~~~~~~~^^^^^^
+KeyError: 'crnn'
+Сверка 4 (2d_cnn): эпох 12/12, макс. |Δ| train_loss 0.00e+00, val_loss 0.00e+00, вероятности окон 5.07e-07
+    threshold: v2 0.150000 — v3 0.150000 (|Δ| 0.00e+00)
+    val_f1: v2 0.923698 — v3 0.923698 (|Δ| 0.00e+00)
+    test_f1: v2 0.922870 — v3 0.922870 (|Δ| 0.00e+00)
+    val_auc: v2 0.961362 — v3 0.961362 (|Δ| 0.00e+00)
+    test_auc: v2 0.987407 — v3 0.987407 (|Δ| 0.00e+00)
+Сверка 4 пройдена для 2d_cnn
+Traceback (most recent call last):
+  File "/home/n1k/Документы/проект/audio_classification/learning/v3/checks.py", line 169, in <module>
+    main()
+    ~~~~^^
+  File "/home/n1k/Документы/проект/audio_classification/learning/v3/checks.py", line 165, in main
+    check_training(store, mel_variants, arch)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/n1k/Документы/проект/audio_classification/learning/v3/checks.py", line 107, in check_training
+    subprocess.run([sys.executable, str(HERE / "checks" / "v2_reference.py"),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    arch, str(reference_dir), "42"], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/n1k/Документы/проект/audio_classification/.venv/bin/python', '/home/n1k/Документы/проект/audio_classification/learning/v3/checks/v2_reference.py', 'crnn', '/home/n1k/Документы/проект/audio_classification/learning/v3/runs/_checks/v2_reference/crnn', '42']' returned non-zero exit status 1.

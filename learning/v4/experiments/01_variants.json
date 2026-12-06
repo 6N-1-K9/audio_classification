@@ -1,0 +1,203 @@
+{
+ "description": "Варианты новых методов: ширина, глубина, dropout; для спектральных фронт-ендов — ширина сглаживания и нормировка карт по train.",
+ "runs": [
+  {
+   "name": "v_resnet1d_wide",
+   "config": {
+    "model": "resnet1d",
+    "model_params": {
+     "channels": [
+      32,
+      64,
+      128,
+      128
+     ]
+    }
+   }
+  },
+  {
+   "name": "v_resnet1d_deep",
+   "config": {
+    "model": "resnet1d",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      64,
+      64,
+      128
+     ],
+     "blocks": 3
+    }
+   }
+  },
+  {
+   "name": "v_resnet1d_drop",
+   "config": {
+    "model": "resnet1d",
+    "model_params": {
+     "dropout": 0.3
+    }
+   }
+  },
+  {
+   "name": "v_tcn_levels6",
+   "config": {
+    "model": "tcn",
+    "model_params": {
+     "levels": 6
+    }
+   }
+  },
+  {
+   "name": "v_tcn_wide",
+   "config": {
+    "model": "tcn",
+    "model_params": {
+     "channels": 48,
+     "stem_channels": [
+      24,
+      48
+     ]
+    }
+   }
+  },
+  {
+   "name": "v_tcn_drop0",
+   "config": {
+    "model": "tcn",
+    "model_params": {
+     "dropout": 0.0
+    }
+   }
+  },
+  {
+   "name": "v_attention_small",
+   "config": {
+    "model": "attention",
+    "model_params": {
+     "dim": 32,
+     "layers": 1,
+     "heads": 2
+    }
+   }
+  },
+  {
+   "name": "v_attention_big",
+   "config": {
+    "model": "attention",
+    "model_params": {
+     "dim": 128,
+     "layers": 3
+    }
+   }
+  },
+  {
+   "name": "v_attention_drop",
+   "config": {
+    "model": "attention",
+    "model_params": {
+     "dropout": 0.3
+    }
+   }
+  },
+  {
+   "name": "v_mel_gru_small",
+   "config": {
+    "model": "mel_gru",
+    "model_params": {
+     "hidden": 32,
+     "layers": 1
+    }
+   }
+  },
+  {
+   "name": "v_mel_gru_big",
+   "config": {
+    "model": "mel_gru",
+    "model_params": {
+     "hidden": 128,
+     "layers": 3
+    }
+   }
+  },
+  {
+   "name": "v_mel_gru_nonorm",
+   "config": {
+    "model": "mel_gru",
+    "model_params": {
+     "window_norm": false
+    }
+   }
+  },
+  {
+   "name": "v_mel_gru_drop0",
+   "config": {
+    "model": "mel_gru",
+    "model_params": {
+     "dropout": 0.0
+    }
+   }
+  },
+  {
+   "name": "v_whitened_cnn_w5",
+   "config": {
+    "model": "whitened_cnn",
+    "model_params": {
+     "width": 5
+    }
+   }
+  },
+  {
+   "name": "v_whitened_cnn_w15",
+   "config": {
+    "model": "whitened_cnn",
+    "model_params": {
+     "width": 15
+    }
+   }
+  },
+  {
+   "name": "v_whitened_cnn_drop",
+   "config": {
+    "model": "whitened_cnn",
+    "model_params": {
+     "dropout": 0.3
+    }
+   }
+  },
+  {
+   "name": "v_whitened_cnn_scaled",
+   "config": {
+    "model": "whitened_cnn",
+    "model_params": {},
+    "input": {
+     "mel": {
+      "scale": "band"
+     }
+    }
+   }
+  },
+  {
+   "name": "v_delta_cnn_drop",
+   "config": {
+    "model": "delta_cnn",
+    "model_params": {
+     "dropout": 0.3
+    }
+   }
+  },
+  {
+   "name": "v_delta_cnn_scaled",
+   "config": {
+    "model": "delta_cnn",
+    "model_params": {},
+    "input": {
+     "mel": {
+      "scale": "band"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "description": "Кандидаты на десяти свежих seed, которых не было ни в одном свипе: честная проверка того, что выбор по val не подогнан под эти seed.",
+ "runs": [
+  {
+   "name": "final_base_1d",
+   "config": {
+    "model": "1d_cnn",
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "final_s2p_1d",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max",
+     "norm": "group"
+    },
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "final_s2h_1d",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ]
+    },
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    },
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "final_base_2d",
+   "config": {
+    "model": "2d_cnn",
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "final_s2p_2d",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "n_mels": 128
+     }
+    },
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "final_s2h_2d",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "fmin": 300,
+      "n_mels": 128,
+      "scale": "global"
+     }
+    },
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "final_base_crnn",
+   "config": {
+    "model": "crnn",
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "final_s2p_crnn",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "n_mels": 128
+     }
+    },
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "final_s2h_crnn",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "input": {
+     "mel": {
+      "fmin": 300
+     }
+    },
+    "seeds": [
+     101,
+     211,
+     307,
+     401,
+     503,
+     601,
+     701,
+     809,
+     907,
+     1009
+    ],
+    "keep_checkpoint": true
+   }
+  }
+ ]
+}

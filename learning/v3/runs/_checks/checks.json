@@ -1,0 +1,126 @@
+{
+  "1_drop_list": {
+    "passed": true,
+    "dropped": {
+      "train": 414,
+      "val": 11,
+      "test": 494
+    }
+  },
+  "2_models": {
+    "passed": true,
+    "architectures": [
+      "1d_cnn",
+      "2d_cnn",
+      "crnn"
+    ]
+  },
+  "3_mel": {
+    "passed": true,
+    "maps": 2273
+  },
+  "5_probe": {
+    "passed": true,
+    "cases": {
+      "base_1d": {
+        "windows": 603,
+        "mean_probability": 0.9696149792441879,
+        "max_abs_diff": 1.1920928955078125e-07
+      },
+      "base_2d": {
+        "windows": 603,
+        "mean_probability": 0.9790897189483516,
+        "max_abs_diff": 1.7881393432617188e-07
+      }
+    }
+  },
+  "4_training": {
+    "1d_cnn": {
+      "passed": true,
+      "epochs": 12,
+      "train_loss_max_abs_diff": 0.0,
+      "val_loss_max_abs_diff": 0.0,
+      "probability_max_abs_diff": 4.999389648929764e-07,
+      "metrics": {
+        "threshold": {
+          "v2": 0.65,
+          "v3": 0.65
+        },
+        "val_f1": {
+          "v2": 0.9811142587346554,
+          "v3": 0.9811142587346554
+        },
+        "test_f1": {
+          "v2": 0.9597728348319924,
+          "v3": 0.9597728348319924
+        },
+        "val_auc": {
+          "v2": 0.9948044588045819,
+          "v3": 0.9948044588045819
+        },
+        "test_auc": {
+          "v2": 0.9857036895678881,
+          "v3": 0.9857036895678881
+        }
+      }
+    },
+    "2d_cnn": {
+      "passed": true,
+      "epochs": 12,
+      "train_loss_max_abs_diff": 0.0,
+      "val_loss_max_abs_diff": 0.0,
+      "probability_max_abs_diff": 4.998780152855033e-07,
+      "metrics": {
+        "threshold": {
+          "v2": 0.15,
+          "v3": 0.15
+        },
+        "val_f1": {
+          "v2": 0.9236983842010772,
+          "v3": 0.9236983842010772
+        },
+        "test_f1": {
+          "v2": 0.9228699551569507,
+          "v3": 0.9228699551569507
+        },
+        "val_auc": {
+          "v2": 0.9613616138316007,
+          "v3": 0.9613616138316007
+        },
+        "test_auc": {
+          "v2": 0.9874067886320838,
+          "v3": 0.9874067886320838
+        }
+      }
+    },
+    "crnn": {
+      "passed": true,
+      "epochs": 12,
+      "train_loss_max_abs_diff": 0.0,
+      "val_loss_max_abs_diff": 0.0,
+      "probability_max_abs_diff": 4.997942447647341e-07,
+      "metrics": {
+        "threshold": {
+          "v2": 0.4,
+          "v3": 0.4
+        },
+        "val_f1": {
+          "v2": 0.8596092685143116,
+          "v3": 0.8596092685143116
+        },
+        "test_f1": {
+          "v2": 0.8893905191873589,
+          "v3": 0.8893905191873589
+        },
+        "val_auc": {
+          "v2": 0.9293464336896309,
+          "v3": 0.9293464336896309
+        },
+        "test_auc": {
+          "v2": 0.9685151712640739,
+          "v3": 0.9685151712640739
+        }
+      }
+    }
+  }
+}

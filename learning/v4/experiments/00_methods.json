@@ -1,0 +1,47 @@
+{
+ "description": "Новые методы с параметрами по умолчанию: ResNet-1D и TCN на сырой волне; самовнимание и GRU на Log-Mel; 2D CNN с фронт-ендом «минус огибающая по частоте» (whitened) и «разность кадров» (delta).",
+ "runs": [
+  {
+   "name": "m_resnet1d",
+   "config": {
+    "model": "resnet1d",
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "m_tcn",
+   "config": {
+    "model": "tcn",
+    "keep_checkpoint": false
+   }
+  },
+  {
+   "name": "m_attention",
+   "config": {
+    "model": "attention",
+    "keep_checkpoint": false
+   }
+  },
+  {
+   "name": "m_mel_gru",
+   "config": {
+    "model": "mel_gru",
+    "keep_checkpoint": false
+   }
+  },
+  {
+   "name": "m_whitened_cnn",
+   "config": {
+    "model": "whitened_cnn",
+    "keep_checkpoint": true
+   }
+  },
+  {
+   "name": "m_delta_cnn",
+   "config": {
+    "model": "delta_cnn",
+    "keep_checkpoint": false
+   }
+  }
+ ]
+}

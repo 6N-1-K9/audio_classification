@@ -1,0 +1,726 @@
+{
+ "description": "Стадия 2, дорожка «честная»: комбинации факторов, значимо улучшивших AUC «дрон против пробника» на val по одному (пары и все вместе).",
+ "runs": [
+  {
+   "name": "s2h_1d_depth5-rf__drop0.5",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ],
+     "dropout": 0.5
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_depth5-rf__head-max",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ],
+     "head": "max"
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_depth5-rf__hp150",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ]
+    },
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_depth5-rf__lr0.0001",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ]
+    },
+    "train": {
+     "lr": 0.0001
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_depth5-rf__sgd-lr0.1",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ]
+    },
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_depth5-rf__wave-rms",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ]
+    },
+    "input": {
+     "wave": {
+      "norm": "rms"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_depth5-rf__pool-avg",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ],
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_drop0.5__head-max",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "dropout": 0.5,
+     "head": "max"
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_drop0.5__hp150",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_drop0.5__lr0.0001",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "train": {
+     "lr": 0.0001
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_drop0.5__sgd-lr0.1",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_drop0.5__wave-rms",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "input": {
+     "wave": {
+      "norm": "rms"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_drop0.5__pool-avg",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "dropout": 0.5,
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_head-max__hp150",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max"
+    },
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_head-max__lr0.0001",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max"
+    },
+    "train": {
+     "lr": 0.0001
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_head-max__sgd-lr0.1",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max"
+    },
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_head-max__wave-rms",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max"
+    },
+    "input": {
+     "wave": {
+      "norm": "rms"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_head-max__pool-avg",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max",
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_hp150__lr0.0001",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    },
+    "train": {
+     "lr": 0.0001
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_hp150__sgd-lr0.1",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    },
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_hp150__wave-rms",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "highpass_hz": 150,
+      "norm": "rms"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_hp150__pool-avg",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    },
+    "model_params": {
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_lr0.0001__wave-rms",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "lr": 0.0001
+    },
+    "input": {
+     "wave": {
+      "norm": "rms"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_lr0.0001__pool-avg",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "lr": 0.0001
+    },
+    "model_params": {
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_sgd-lr0.1__wave-rms",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    },
+    "input": {
+     "wave": {
+      "norm": "rms"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_sgd-lr0.1__pool-avg",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "optimizer": "sgd",
+     "lr": 0.1
+    },
+    "model_params": {
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "s2h_1d_wave-rms__pool-avg",
+   "config": {
+    "model": "1d_cnn",
+    "input": {
+     "wave": {
+      "norm": "rms"
+     }
+    },
+    "model_params": {
+     "pool_kind": "avg"
+    }
+   }
+  },
+  {
+   "name": "s2h_2d_db-abs__fmin300",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "fmin": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_2d_db-abs__mel128",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_2d_db-abs__scl-global",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_2d_fmin300__mel128",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "n_mels": 128
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_2d_fmin300__scl-global",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_2d_mel128__scl-global",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "n_mels": 128,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_2d_db-abs__fmin300__mel128__scl-global",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "fmin": 300,
+      "n_mels": 128,
+      "scale": "global"
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_crnn_drop0.5__fmin300",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "input": {
+     "mel": {
+      "fmin": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_crnn_drop0.5__mel32",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "input": {
+     "mel": {
+      "n_mels": 32
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_crnn_fmin300__mel32",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "n_mels": 32
+     }
+    }
+   }
+  },
+  {
+   "name": "s2h_crnn_drop0.5__fmin300__mel32",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "input": {
+     "mel": {
+      "fmin": 300,
+      "n_mels": 32
+     }
+    }
+   }
+  }
+ ]
+}

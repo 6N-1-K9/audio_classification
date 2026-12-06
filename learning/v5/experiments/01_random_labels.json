@@ -1,0 +1,611 @@
+{
+ "description": "Тест на запоминание (критерий K2): метки train заменены броском монеты (50/50), окна те же. Если модель доводит ошибку на train почти до нуля — ёмкости хватает запомнить любой набор, и дело не в модели. Бюджеты 12 и 100 эпох, 2 seed.",
+ "runs": [
+  {
+   "name": "rl_base_1d_e12",
+   "config": {
+    "model": "1d_cnn",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_base_1d_e100",
+   "config": {
+    "model": "1d_cnn",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2p_1d_e12",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max",
+     "norm": "group"
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2p_1d_e100",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "head": "max",
+     "norm": "group"
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2h_1d_e12",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ]
+    },
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2h_1d_e100",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      16,
+      32,
+      32,
+      64,
+      64
+     ],
+     "kernels": [
+      64,
+      9,
+      5,
+      3,
+      3
+     ],
+     "strides": [
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "paddings": [
+      28,
+      4,
+      2,
+      1,
+      1
+     ],
+     "pools": [
+      4,
+      4,
+      0,
+      0,
+      0
+     ]
+    },
+    "input": {
+     "wave": {
+      "highpass_hz": 150
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_base_2d_e12",
+   "config": {
+    "model": "2d_cnn",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_base_2d_e100",
+   "config": {
+    "model": "2d_cnn",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2p_2d_e12",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "n_mels": 128
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2p_2d_e100",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "scale": "global",
+      "n_mels": 128
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2h_2d_e12",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "fmin": 300,
+      "n_mels": 128,
+      "scale": "global"
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2h_2d_e100",
+   "config": {
+    "model": "2d_cnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "fmin": 300,
+      "n_mels": 128,
+      "scale": "global"
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_base_crnn_e12",
+   "config": {
+    "model": "crnn",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_base_crnn_e100",
+   "config": {
+    "model": "crnn",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2p_crnn_e12",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "n_mels": 128
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2p_crnn_e100",
+   "config": {
+    "model": "crnn",
+    "input": {
+     "mel": {
+      "db_ref": "1.0",
+      "n_mels": 128
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2h_crnn_e12",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "input": {
+     "mel": {
+      "fmin": 300
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_s2h_crnn_e100",
+   "config": {
+    "model": "crnn",
+    "model_params": {
+     "dropout": 0.5
+    },
+    "input": {
+     "mel": {
+      "fmin": 300
+     }
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_big_1d_e12",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      32,
+      64,
+      128
+     ]
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_big_1d_e100",
+   "config": {
+    "model": "1d_cnn",
+    "model_params": {
+     "channels": [
+      32,
+      64,
+      128
+     ]
+    },
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_resnet1d_e12",
+   "config": {
+    "model": "resnet1d",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_resnet1d_e100",
+   "config": {
+    "model": "resnet1d",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_attention_e12",
+   "config": {
+    "model": "attention",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_attention_e100",
+   "config": {
+    "model": "attention",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_mel_gru_e12",
+   "config": {
+    "model": "mel_gru",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 12,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  },
+  {
+   "name": "rl_mel_gru_e100",
+   "config": {
+    "model": "mel_gru",
+    "data": {
+     "labels": "random"
+    },
+    "train": {
+     "epochs": 100,
+     "patience": null
+    },
+    "seeds": [
+     42,
+     7
+    ]
+   }
+  }
+ ]
+}

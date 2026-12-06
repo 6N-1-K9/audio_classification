@@ -1,0 +1,62 @@
+{
+  "name": "loso_s2h_crnn_3p-F15",
+  "config": {
+    "model": "crnn",
+    "model_params": {
+      "dropout": 0.5
+    },
+    "device": "cuda",
+    "input": {
+      "wave": {
+        "norm": "none",
+        "highpass_hz": null
+      },
+      "mel": {
+        "n_fft": 1024,
+        "hop": 512,
+        "n_mels": 64,
+        "fmin": 300,
+        "db_ref": "max",
+        "pcen": false,
+        "scale": "none"
+      }
+    },
+    "data": {
+      "balance": "none",
+      "labels": "true",
+      "train_events": null,
+      "train_mics": null,
+      "fold": {
+        "holdout": [
+          "Ed_3p_10_F15_N_W_dw"
+        ],
+        "select": [
+          "Ed_Yn_10_H00_Y_C_nw"
+        ]
+      }
+    },
+    "train": {
+      "optimizer": "adam",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "momentum": 0.9,
+      "batch_size": 32,
+      "epochs": 12,
+      "patience": null,
+      "min_delta": 0.0,
+      "schedule": "none",
+      "select_by": "val_loss",
+      "loss": "balanced",
+      "label_smoothing": 0.0,
+      "grad_clip": null,
+      "shuffle": "generator"
+    },
+    "seeds": [
+      42,
+      7,
+      123
+    ],
+    "keep_checkpoint": false
+  },
+  "config_hash": "0601863963b4"
+}

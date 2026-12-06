@@ -1,0 +1,68 @@
+{
+ "description": "E5. Все позитивы train (3530 вместо 3116) с весом класса вместо отброса; оценка — по-прежнему на наборах протокола v2. E6. Лучшая эпоха по val ROC-AUC вместо val_loss.",
+ "runs": [
+  {
+   "name": "e5_1d_allpos",
+   "config": {
+    "model": "1d_cnn",
+    "data": {
+     "balance": "none"
+    },
+    "train": {
+     "loss": "pos_weight"
+    }
+   }
+  },
+  {
+   "name": "e6_1d_sel-auc",
+   "config": {
+    "model": "1d_cnn",
+    "train": {
+     "select_by": "val_auc"
+    }
+   }
+  },
+  {
+   "name": "e5_2d_allpos",
+   "config": {
+    "model": "2d_cnn",
+    "data": {
+     "balance": "none"
+    },
+    "train": {
+     "loss": "pos_weight"
+    }
+   }
+  },
+  {
+   "name": "e6_2d_sel-auc",
+   "config": {
+    "model": "2d_cnn",
+    "train": {
+     "select_by": "val_auc"
+    }
+   }
+  },
+  {
+   "name": "e5_crnn_allpos",
+   "config": {
+    "model": "crnn",
+    "data": {
+     "balance": "none"
+    },
+    "train": {
+     "loss": "pos_weight"
+    }
+   }
+  },
+  {
+   "name": "e6_crnn_sel-auc",
+   "config": {
+    "model": "crnn",
+    "train": {
+     "select_by": "val_auc"
+    }
+   }
+  }
+ ]
+}
